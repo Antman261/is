@@ -1,6 +1,6 @@
 # @antman/bool
 
-A small collection of boolean check utilities to improve readability while preventing common mistakes. 
+A small collection of boolean check utilities to improve readability and prevent common mistakes. 
 
 For example, using `if (!foo) return;` as a type guard against `undefined` will also return when `foo` is `0` -- even if the code author chose that behavior intentionally, their intentions remain unclear to readers. Instead, `if (isUndefined(foo)) return;` disambiguates the author's intentions & no longer returns when `foo` is `0` `''`, or `null`.
 
@@ -21,3 +21,5 @@ export const fooRepo = {
   }
 }
 ```
+
+View the [documentation](https://jsr.io/@antman/bool/doc)

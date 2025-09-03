@@ -1,6 +1,9 @@
 import { isFalse } from './false.ts';
 
-export type Is<T extends unknown> = {
+/**
+ * A wrapper containing a value to compare with parameters provided in subsequent operations
+ */
+export type IsBox<T extends unknown> = {
   /**
    * Check the wrapped value is less than the parameter. Throws if the wrapped value is not a number or bigint
    */
@@ -51,7 +54,7 @@ export type Is<T extends unknown> = {
  * if (isFoo.not.eq(bar)) doSomethingElse(foo);t
  * ```
  */
-export function is<T extends unknown>(x: T): Is<T> {
+export function is<T extends unknown>(x: T): IsBox<T> {
   return {
     lessThan: (y) => {
       if (typeof x !== 'number' && typeof x !== 'bigint') {
